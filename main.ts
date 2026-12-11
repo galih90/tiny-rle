@@ -1,2 +1,2 @@
-process.umask(0),f=require("fs"),d=f.readdirSync("/input")[0],s=(""+f.readFileSync("/input/"+d)).split(/\r?\n/)
-f.writeFileSync("/output/"+d.slice(0,-2)+"out",s.splice(1,+s[0]).map(x=>x.replace(/(.)\1*/g,(m,c)=>m.length+c)).join("\n")+"\n")
+import fs from"fs"
+fs.readdirSync("/input").map(f=>fs.writeFileSync(`/output/${f.slice(0,-2)}out`,fs.readFileSync("/input/"+f,"utf8").replace(/.*\n/,"").replace(/(.)\1*/g,(m,c)=>m.length+c)))
